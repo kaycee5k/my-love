@@ -1,26 +1,62 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import { motion } from "framer-motion";
+import Confetti from "react-confetti";
+import "./App.css";
 
-function App() {
+export default function AskHerOut() {
+  const [answered, setAnswered] = useState(false);
+  const [hoverNo, setHoverNo] = useState(false);
+
+  const handleYes = () => setAnswered(true);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
+    <div className="page-container">
+      {answered && (
+        <Confetti width={window.innerWidth} height={window.innerHeight} numberOfPieces={300} />
+      )}
+
+      {[...Array(20)].map((_, i) => (
+        <motion.div
+          key={i}
+          className="floating-heart"
+          initial={{ y: "100vh", x: Math.random() * window.innerWidth }}
+          animate={{ y: -200, rotate: 360 }}
+          transition={{ duration: Math.random() * 5 + 5, repeat: Infinity, ease: "linear" }}
         >
-          Learn React
-        </a>
-      </header>
+          {["💘","💖","💞","💋","❤️"][Math.floor(Math.random()*5)]}
+        </motion.div>
+      ))}
+
+      {!answered ? (
+        <div className="card">
+          <img src="/her1.jpeg" alt="Her Photo" className="hero-photo" />
+          <h1 className="title">Hey Chioma Victoria Uzor <br/>AKA (Omalicha Nwa) 💗</h1>
+          <p className="message">
+            You make my world brighter every single day. I appreciate you more than words can say. I'm lucky
+            to have you in my life.
+          </p>
+
+          <h2 className="question">Will you be my girlfriend? 💞</h2>
+
+          <div className="button-row">
+            <button onClick={handleYes} className="btn yes-btn">Yes</button>
+
+            <button
+              onMouseEnter={() => setHoverNo(true)}
+              onMouseLeave={() => setHoverNo(false)}
+              onClick={handleYes}
+              className="btn no-btn"
+            >
+              {hoverNo ? "Yes" : "No"}
+            </button>
+          </div>
+        </div>
+      ) : (
+        <div className="card">
+          <h1 className="title">🎉 Congratulations! 🎉</h1>
+          <p className="message">You are now officially my most loved girlfriend 💗</p>
+        </div>
+      )}
     </div>
   );
 }
-
-export default App;

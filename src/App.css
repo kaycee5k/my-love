@@ -1,38 +1,137 @@
-.App {
+/* ------------------------------
+   GLOBAL PAGE STYLES
+--------------------------------*/
+.page-container {
+  min-height: 100vh;
+  width: 100%;
+  background: #f8cfe5; /* soft pink */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
   text-align: center;
+  position: relative;
+  overflow: hidden;
+  font-family: "Arial", sans-serif;
 }
 
-.App-logo {
-  height: 40vmin;
+/* ------------------------------
+   FLOATING HEARTS
+--------------------------------*/
+.floating-heart {
+  position: absolute;
+  font-size: 2rem;
+  user-select: none;
   pointer-events: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* ------------------------------
+   CARD CONTAINER
+--------------------------------*/
+.card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  padding: 40px;
+  border-radius: 20px;
+  max-width: 500px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* ------------------------------
+   TEXT STYLES
+--------------------------------*/
+.title {
+  font-size: 2.2rem;
+  font-weight: bold;
+  color: #d63384;
+  margin-bottom: 20px;
+  font-family: "Bad Script", cursive;
+}
+
+.message {
+  font-size: 1.1rem;
+  color: #c2185b;
+  margin-bottom: 25px;
+    font-family: "Bad Script", cursive;
+
+}
+
+.question {
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin-bottom: 30px;
+  color: #ad1457;
+    font-family: "Bad Script", cursive;
+
+}
+
+/* ------------------------------
+   BUTTONS
+--------------------------------*/
+.button-row {
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  gap: 20px;
+    font-family: "Bad Script", cursive;
+
+}
+
+.btn {
+  padding: 12px 28px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 12px;
   color: white;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s ease, transform 0.2s ease;
+    font-family: "Bad Script", cursive;
+
 }
 
-.App-link {
-  color: #61dafb;
+.yes-btn {
+  background: #e91e63;
+    font-family: "Bad Script", cursive;
+
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.yes-btn:hover {
+  background: #d81b60;
+  transform: scale(1.05);
+}
+
+.no-btn {
+  background: #f48fb1;
+}
+
+.no-btn:hover {
+  background: #f06292;
+  transform: scale(1.05);
+}
+
+/* ------------------------------
+   RESPONSIVE
+--------------------------------*/
+@media (max-width: 480px) {
+  .card {
+    padding: 30px;
   }
-  to {
-    transform: rotate(360deg);
+  .title {
+    font-size: 1.8rem;
   }
+  .question {
+    font-size: 1.5rem;
+  }
+  .btn {
+    padding: 10px 20px;
+    font-size: 1rem;
+  }
+}
+.hero-photo {
+  /* position: absolute;
+  top: 0px;
+  left: 50%; */
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
 }
